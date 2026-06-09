@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback & Pengaduan Layanan Kampus</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-stripe"></div>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">🎓</div>
+        <div>
+          <div class="header-univ">Universitas Rekayasa Teknologi</div>
+          <div class="header-title">Portal Feedback & Pengaduan Layanan</div>
+        </div>
+        <div class="badge-total" id="badgeTotal"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <p>Sampaikan aspirasi, keluhan, dan saran Anda untuk meningkatkan kualitas layanan kampus.
+        Setiap laporan akan ditindaklanjuti dalam <strong>2×24 jam kerja</strong>.</p>
+    </div>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('form')" id="tabForm">✏️ Kirim Feedback</button>
+        <button class="tab" onclick="switchTab('riwayat')" id="tabRiwayat">
+          📋 Riwayat Laporan <span class="tab-count" id="tabCount" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container py-5">
+
+    <div id="pageForm">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+          <div class="success" id="successBanner">
+            <div class="success-icon">✓</div>
+            <div>
+              <div class="success-title">Laporan berhasil dikirim</div>
+              <div class="success-sub">Terima kasih. Tim kami akan menindaklanjuti dalam 2×24 jam kerja.</div>
+            </div>
+            <button class="success-close" onclick="closeSuccess()">×</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Formulir Pengaduan</div>
+              <div class="card-sub">Semua informasi dijaga kerahasiaannya.</div>
+            </div>
+            <form class="form" id="feedbackForm" onsubmit="handleSubmit(event)" novalidate>
+
+              <div>
+                <label class="label" for="nama">
+                  Nama Lengkap <span class="optional">opsional</span>
+                </label>
+                <input class="input" type="text" id="nama" maxlength="100"
+                  placeholder="Kosongkan jika ingin anonim" />
+                <p class="hint">🔒 Identitas hanya diketahui oleh administrator</p>
+              </div>
+
+              <div>
+                <label class="label">Jenis Laporan <span class="required">*</span></label>
+                <div class="jenis-grid" id="jenisGrid"></div>
+                <p class="error-msg" id="errJenis">Pilih jenis laporan terlebih dahulu.</p>
+              </div>
+
+              <div>
+                <label class="label" for="isi">
+                  Isi Feedback / Pengaduan <span class="required">*</span>
+                </label>
+                <textarea class="textarea" id="isi" rows="6" maxlength="1000"
+                  placeholder="Jelaskan secara rinci permasalahan, saran, atau keluhan Anda…"
+                  oninput="updateChar()"></textarea>
+                <div class="char-wrap">
+                  <span>
+                    <p class="error-msg mb-0" id="errIsi">Isi feedback minimal 10 karakter.</p>
+                    <span class="hint" id="hintIsi">Minimal 10 karakter</span>
+                  </span>
+                  <span class="char" id="charCount">0/1000</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="check-wrap" id="checkWrap">
+                  <input class="checkbox" type="checkbox" id="setuju" />
+                  <label class="check-label" for="setuju">
+                    Saya menyatakan bahwa informasi yang disampaikan adalah
+                    <strong>benar dan dapat dipertanggungjawabkan</strong>.
+                    Laporan palsu dapat dikenakan sanksi akademik.
+                  </label>
+                </div>
+                <p class="error-msg" id="errSetuju">Anda harus menyetujui pernyataan ini.</p>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn-submit">Kirim Laporan</button>
+                <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-4">
+              <div class="info-card">
+                <div class="info-icon">⏱</div>
+                <div class="info-title">Respons Cepat</div>
+                <div class="info-desc">Ditindaklanjuti dalam 2×24 jam kerja</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="info-card">
+                <div class="info-icon">🔒</div>
+                <div class="info-title">Kerahasiaan</div>
+                <div class="info-desc">Identitas pelapor dijaga kerahasiaannya</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="info-card">
+                <div class="info-icon">📊</div>
+                <div class="info-title">Transparansi</div>
+                <div class="info-desc">Setiap laporan tercatat dan terpantau</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageRiwayat" style="display:none">
+      <div class="stats-wrap" id="statsWrap">
+        <div class="stats-header">Distribusi Laporan per Kategori</div>
+        <div class="stats-bars" id="statsBars"></div>
+      </div>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+        <div class="section-title" id="riwayatTitle">0 Laporan</div>
+        <select class="filter-select" id="filterJenis" onchange="renderRiwayat()">
+          <option value="">Semua kategori</option>
+          <option value="akademik">📚 Layanan Akademik</option>
+          <option value="administrasi">🏛️ Administrasi & Keuangan</option>
+          <option value="fasilitas">🏗️ Fasilitas & Sarana</option>
+          <option value="perpustakaan">📖 Perpustakaan</option>
+          <option value="teknologi">💻 Teknologi & Sistem Info</option>
+          <option value="keamanan">🔒 Keamanan & Ketertiban</option>
+          <option value="kebersihan">🌿 Kebersihan & Lingkungan</option>
+          <option value="lainnya">📝 Lainnya</option>
+        </select>
+      </div>
+      <div id="riwayatList"></div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-univ">Universitas Rekayasa Teknologi</div>
+          <div class="footer-sub">Sistem Feedback & Pengaduan Layanan Kampus — 2026</div>
+        </div>
+      </div>
+      <div class="footer-note">
+        Sistem ini berjalan sepenuhnya di sisi pengguna. Data tidak tersimpan secara permanen dan akan hilang saat halaman diperbarui.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
